@@ -1,24 +1,26 @@
 ---
 name: judgment-day
-description: "Trigger: judgment day, dual review, adversarial review, juzgar. Run blind dual review, fix confirmed issues, then re-judge."
+description: "Run a blind dual review with two independent judges, fix confirmed issues, then re-judge. Use when asked for judgment day, a dual or adversarial review, or when `/test-automation` Review needs its separate verifier."
 license: Apache-2.0
 complementary_categories: [meta-skill]
 metadata:
+  kind: workflow
   author: gentleman-programming
   version: "1.4"
   vendored_from: "https://github.com/Gentleman-Programming/gentle-ai"
 ---
 
+<!-- Local edits to the vendored file, keep them on a re-vendor: the frontmatter description (trigger wording and the test-automation verifier clause) and the activation line (language-neutral trigger). -->
+
 ## Activation Contract
 
-Load this skill only when the user explicitly asks for Judgment Day, dual/adversarial review, or equivalent Spanish trigger (`juzgar`, `que lo juzguen`). Review a specific target: files, feature, PR, or architecture slice.
+Load this skill only when the user explicitly asks for Judgment Day, dual/adversarial review, or the same request in any language. Review a specific target: files, feature, PR, or architecture slice.
 
-Within this QA boilerplate, this skill is cited as an OPTIONAL adversarial augmentation by:
-- `/test-automation` — Review phase for high-risk test changes
-- `/git-flow-master` — pre-PR gate when the diff is large or touches shared fixtures / base classes
-- `/framework-development` — pre-archive review of framework evolution diffs
+Within this QA boilerplate, this skill is cited by:
+- `/test-automation` — Review phase, as one of the two ways to satisfy its MANDATORY separate verifier (this skill OR `/pr-review-lead`), for every change, not only high-risk ones. That Review step counts as the explicit request above.
+- `/git-flow-master` — OPTIONAL pre-PR gate when the diff is large or touches shared fixtures / base classes
 
-It is never invoked automatically. Users opt in via explicit trigger.
+Outside the `/test-automation` verifier slot it is never invoked automatically; users opt in via explicit trigger.
 
 ## Inputs — read these first, in this order
 

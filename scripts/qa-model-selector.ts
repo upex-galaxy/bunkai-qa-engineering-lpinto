@@ -565,7 +565,7 @@ async function main(): Promise<void> {
   }
 
   // Load current assignment from agent files, then prefs
-  const currentAssignment: Record<QaRole, string> = {} as Record<QaRole, string>;
+  const currentAssignment: Record<QaRole, string> = {};
 
   // Read actual models from agent files (only from the active CLI's directory)
   for (const role of QA_ROLES) {

@@ -24,12 +24,17 @@ database:
 
 issue_tracker:
   issue_tracker: Jira # TODO: Issue tracking tool (e.g. Jira)
-  issue_tracker_cli: acli (Jira # CLI command to query tickets (e.g. acli (Jira) / gh issue (GitHub))
-  atlassian_url: 'https://upexgalaxy72.atlassian.net' # Atlassian site base URL (e.g. https://company.atlassian.net) — same value as .env's ATLASSIAN_URL
+  issue_tracker_cli: acli # CLI command to query tickets (e.g. acli (Jira) / gh issue (GitHub))
+  atlassian_url: https://upexgalaxy74.atlassian.net # Atlassian site base URL (e.g. https://company.atlassian.net) — same value as .env's ATLASSIAN_URL
 
 testing:
   default_env: staging # Default testing environment — must match a key under `environments:` (e.g. staging)
   tms_cli: bun xray # Test management CLI command (e.g. bun xray)
+  tc_creation_stage: auto # which stage turns a TC into a `Test` work item: auto | sprint-testing | test-documentation (see project.schema.yaml)
+  browser:
+    pair_mode: null # agentic browser sessions: null = not chosen yet; true | false once decided (see project.schema.yaml)
+
+harnesses: null
 
 qa:
   formal_blocked_gate: true # When true and the substrate exposes a `blocked` story status, FAILED stories dispatch `defect_reported` (in_test -> blocked). When false (or no `blocked` slug), the skill leaves the story in `in_test` with the linked bug — non-strict fallback. See sprint-testing/references/sprint-orchestration.md Briefing 4 Step 5.
@@ -56,6 +61,38 @@ qa:
     defect_epic:
       name: QA Defect Management # convention name; the `QA ` prefix marks a process epic, not product
       key: null # discovered/created at runtime, then cached here (e.g. PROJ-123)
+
+board:
+  source: auto
+  tickets_file: .context/sprint/tickets.yaml
+  jql: null
+  bug_jql: null
+  ticket_key_pattern: null
+  timezone: null
+  statuses:
+    tickets:
+      not_ready: null
+      in_test: null
+      tested: null
+      blocked: null
+      dropped: null
+    bugs:
+      open: null
+      fixed: null
+      resolved: null
+      discarded: null
+    tests:
+      PASSED: [PASSED, passed]
+      FAILED: [FAILED, failed]
+      NOT RUN: [TODO, EXECUTING, ABORTED, n_r]
+      BLOCKED: [blocked]
+      DEFERRED: []
+  people: null
+  evidence:
+    allowed_hosts: [claude.ai]
+  brand:
+    name: null
+    logo: null
 
 # Harness configuration — consumed by scripts/harness-config-builder.ts (bun run harness-config).
 # `opencode_default_model` is the committed team default for the OpenCode session model;
@@ -121,3 +158,51 @@ git_strategy:
     strategy_source: strategy-setup # shipped-default | strategy-setup | manual — how the strategy was chosen
     setup_version: 1
     created: 2026-09-14 # YYYY-MM-DD stamped by Strategy Setup
+
+orchestration:
+  max_workers: 4
+  default_agent: claude
+  default_model: claude-sonnet-5-5
+  default_effort: medium
+  conductor_model: claude-opus-5-5
+  conductor_effort: high
+  subagent_model: sonnet
+  permission_modes:
+    conductor: auto
+    worker: bypass
+    subagent: inherit
+  model_overrides:
+    - topics: [security, auth, migration, rollback, architecture]
+      tier: worker
+      model: claude-opus-5-5
+      effort: high
+  orchestrator_name: Orca
+  orchestrator_cli: orca
+
+updater:
+  protected_paths: []
+  declined_denies: []
+  declined_hooks: []
+
+checks:
+  mcp_parity:
+    mode: strict
+    relay: {}
+    unrelayed: {}
+  hooks:
+    scope: full
+  vars_check:
+    skip_paths: []
+  docs_check:
+    # Project-only doc trees the upstream portal does not ship: the QA standard
+    # (ours) and the gitignored superpowers plans/specs. Both reference scripts
+    # and paths that exist only in this project's workflow, not in the repo.
+    include: []
+    exclude: [docs/qa-standard/**, docs/superpowers/**]
+
+secrets:
+  provider: local
+  onepassword:
+    vault: null
+    account: null
+    auth: app

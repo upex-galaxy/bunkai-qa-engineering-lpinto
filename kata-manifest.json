@@ -1,12 +1,12 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-09-14T23:54:42.856Z",
+  "generatedAt": "2026-11-25T08:48:46.709Z",
   "components": {
     "api": [
       {
         "name": "AuthApi",
         "file": "AuthApi.ts",
-        "relativePath": "tests\\components\\api\\AuthApi.ts",
+        "relativePath": "tests/components/api/AuthApi.ts",
         "atcs": [
           {
             "id": "PROJ-101",
@@ -23,20 +23,20 @@
       {
         "name": "ExampleApi",
         "file": "ExampleApi.ts",
-        "relativePath": "tests\\components\\api\\ExampleApi.ts",
+        "relativePath": "tests/components/api/ExampleApi.ts",
         "atcs": [
           {
-            "id": "PROJ-101",
+            "id": "PROJ-111",
             "method": "signInSuccessfully",
             "line": 55
           },
           {
-            "id": "PROJ-102",
+            "id": "PROJ-112",
             "method": "signInWithInvalidCredentials",
             "line": 86
           },
           {
-            "id": "PROJ-103",
+            "id": "PROJ-113",
             "method": "getHealthStatus",
             "line": 113
           }
@@ -47,32 +47,32 @@
       {
         "name": "ExamplePage",
         "file": "ExamplePage.ts",
-        "relativePath": "tests\\components\\ui\\ExamplePage.ts",
+        "relativePath": "tests/components/ui/ExamplePage.ts",
         "atcs": [
           {
-            "id": "PROJ-101",
+            "id": "PROJ-131",
             "method": "submitFormWithValidData",
-            "line": 99
+            "line": 42
           },
           {
-            "id": "PROJ-102",
+            "id": "PROJ-132",
             "method": "submitFormWithInvalidEmail",
-            "line": 122
+            "line": 54
           }
         ]
       },
       {
         "name": "LoginPage",
         "file": "LoginPage.ts",
-        "relativePath": "tests\\components\\ui\\LoginPage.ts",
+        "relativePath": "tests/components/ui/LoginPage.ts",
         "atcs": [
           {
-            "id": "PROJ-101",
+            "id": "PROJ-121",
             "method": "loginSuccessfully",
             "line": 84
           },
           {
-            "id": "PROJ-102",
+            "id": "PROJ-122",
             "method": "loginWithInvalidCredentials",
             "line": 101
           }
@@ -84,7 +84,7 @@
     {
       "name": "ExampleSteps",
       "file": "ExampleSteps.ts",
-      "relativePath": "tests\\components\\steps\\ExampleSteps.ts",
+      "relativePath": "tests/components/steps/ExampleSteps.ts",
       "methods": [
         "authenticateUser",
         "createTestResource",

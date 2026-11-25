@@ -52,7 +52,7 @@ export class ExampleApi extends ApiBase {
    * TODO: Replace 'PROJ' with your Jira project key (e.g., @atc('UPEX-101'))
    * TODO: Point at your API's real sign-in endpoint
    */
-  @atc('PROJ-101')
+  @atc('PROJ-111')
   async signInSuccessfully(
     payload: SignInRequest,
   ): Promise<[APIResponse, SignInResponse, SignInRequest]> {
@@ -83,7 +83,7 @@ export class ExampleApi extends ApiBase {
    * TODO: Replace 'PROJ' with your Jira project key (e.g., @atc('UPEX-102'))
    * TODO: Update endpoint path
    */
-  @atc('PROJ-102')
+  @atc('PROJ-112')
   async signInWithInvalidCredentials(
     payload: SignInRequest,
   ): Promise<[APIResponse, ErrorEnvelope, SignInRequest]> {
@@ -110,7 +110,7 @@ export class ExampleApi extends ApiBase {
    * TODO: Replace 'PROJ' with your Jira project key (e.g., @atc('UPEX-103'))
    * TODO: Update endpoint path
    */
-  @atc('PROJ-103')
+  @atc('PROJ-113')
   async getHealthStatus(): Promise<[APIResponse, HealthResponse]> {
     // TODO: Update endpoint
     const [response, body] = await this.apiGET<HealthResponse>('/api/v1/health');
