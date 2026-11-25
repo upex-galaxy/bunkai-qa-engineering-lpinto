@@ -207,4 +207,5 @@ opencode.local.jsonc
 .cache/
 .archify/
 .superpowers/
+docs/superpowers/
 nul
