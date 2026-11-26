@@ -1,0 +1,14 @@
+nombre: qa-sprint
+descripcion: Ejecuta y verifica la historia en el sprint, con diseno, ejecucion y reporte.
+skills:
+  - sprint-testing
+acepta_complejidad:
+  - baja
+  - media
+  - alta
+acepta_tipos_salida:
+  - md
+entrada_estandar: /central-context-memory/entradas
+salida_estandar: /central-context-memory/resumenes
+puede_crear_tareas: true
+herramientas: []

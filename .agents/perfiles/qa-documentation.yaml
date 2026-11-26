@@ -1,0 +1,13 @@
+nombre: qa-documentation
+descripcion: Documenta los tests ya validados y decide que se automatiza.
+skills:
+  - test-documentation
+acepta_complejidad:
+  - baja
+  - media
+acepta_tipos_salida:
+  - md
+entrada_estandar: /central-context-memory/resumenes
+salida_estandar: /central-context-memory/resumenes
+puede_crear_tareas: true
+herramientas: []

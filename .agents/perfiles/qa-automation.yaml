@@ -1,0 +1,14 @@
+nombre: qa-automation
+descripcion: Convierte en tests KATA los TCs marcados Candidate.
+skills:
+  - test-automation
+acepta_complejidad:
+  - baja
+  - media
+  - alta
+acepta_tipos_salida:
+  - md
+entrada_estandar: /central-context-memory/resumenes
+salida_estandar: /central-context-memory/resumenes
+puede_crear_tareas: false
+herramientas: []

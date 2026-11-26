@@ -1,0 +1,13 @@
+nombre: qa-shift-left
+descripcion: Revisa la historia antes de implementarla y deja criterios de aceptacion y riesgos tempranos.
+skills:
+  - shift-left-testing
+acepta_complejidad:
+  - baja
+  - media
+acepta_tipos_salida:
+  - md
+entrada_estandar: /central-context-memory/entradas
+salida_estandar: /central-context-memory/resumenes
+puede_crear_tareas: true
+herramientas: []
